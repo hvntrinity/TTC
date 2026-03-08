@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Tuition Classes – The Smart Way to Learn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --teal: #14b8a6;
+      --teal-glow: rgba(20, 184, 166, 0.5);
+      --neon: #2dd4bf;
+      --accent: #0d9488;
+      --border: rgba(148, 163, 184, 0.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --font-head: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: 0.3s ease;
+      --header-bg: rgba(10, 14, 23, 0.9);
+    }
+
+    .light-mode {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --teal: #0d9488;
+      --teal-glow: rgba(13, 148, 136, 0.25);
+      --neon: #14b8a6;
+      --accent: #0f766e;
+      --border: rgba(100, 116, 139, 0.2);
+      --header-bg: rgba(248, 250, 252, 0.95);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html.no-js-scroll {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ─── Background animation (glow orbs) ──────────────── */
+    .bg-glows {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-glows .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .light-mode .bg-glows .orb {
+      opacity: 0.2;
+    }
+
+    .bg-glows .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--teal);
+      top: -100px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-glows .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      bottom: 20%;
+      left: -80px;
+      animation-delay: -7s;
+    }
+
+    .bg-glows .orb-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--neon);
+      top: 50%;
+      left: 40%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ─── Header ───────────────────────────────────────── */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--teal);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-nav a {
+      padding: 8px 14px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .header-nav a:hover {
+      color: var(--teal);
+      background: rgba(20, 184, 166, 0.1);
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 0 0 16px var(--teal-glow);
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    .light-mode .theme-toggle .icon-sun { display: block; }
+    .light-mode .theme-toggle .icon-moon { display: none; }
+
+    @media (max-width: 640px) {
+      .header-nav a:not(.btn) { display: none; }
+      .header-nav .btn { padding: 10px 18px; font-size: 0.875rem; }
+    }
+
+    /* ─── Layout ───────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+      scroll-margin-top: 76px;
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 56px 0; }
+    }
+
+    section:nth-child(even) {
+      background: linear-gradient(180deg, transparent 0%, rgba(20, 184, 166, 0.03) 50%, transparent 100%);
+    }
+
+    .light-mode section:nth-child(even) {
+      background: linear-gradient(180deg, transparent 0%, rgba(13, 148, 136, 0.04) 50%, transparent 100%);
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--text) 0%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .section-subtitle { margin-bottom: 32px; }
+    }
+
+    /* ─── Hero ─────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 88px 16px 60px; min-height: 90vh; }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(20, 184, 166, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(2.75rem, 10vw, 5.5rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    .hero-logo span {
+      background: linear-gradient(135deg, var(--neon) 0%, var(--teal) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 24px var(--teal-glow));
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { filter: drop-shadow(0 0 24px var(--teal-glow)); }
+      50% { filter: drop-shadow(0 0 40px var(--teal-glow)); }
+    }
+
+    .hero-tagline {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 3vw, 1.75rem);
+      color: var(--text);
+      margin-bottom: 8px;
+      z-index: 1;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      z-index: 1;
+      padding: 0 8px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 48px;
+      z-index: 1;
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta { flex-direction: column; width: 100%; max-width: 280px; margin-left: auto; margin-right: auto; }
+      .hero-cta .btn { width: 100%; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 100%);
+      color: #0f172a;
+      box-shadow: 0 0 24px var(--teal-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px var(--teal-glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--teal);
+      border: 2px solid var(--teal);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(20, 184, 166, 0.1);
+      box-shadow: 0 0 20px var(--teal-glow);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { gap: 20px; }
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--teal);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── Why Talent Tuition Classes (cards) ────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 0 24px var(--teal-glow);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0.05) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 1.5rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── Key Features (detailed cards) ──────────────────── */
+    .feature-list { display: flex; flex-direction: column; gap: 0; }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .feature-row:last-child { border-bottom: none; }
+
+    .feature-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-row--reverse .feature-content { order: 2; }
+    .feature-row--reverse .feature-mock-wrap { order: 1; }
+
+    .feature-content { padding: 0 8px; }
+
+    .feature-row .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.25) 0%, rgba(20, 184, 166, 0.08) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(20, 184, 166, 0.2);
+    }
+
+    .feature-row h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .feature-row .feature-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--teal);
+      background: rgba(20, 184, 166, 0.12);
+      border-radius: 999px;
+      border: 1px solid rgba(20, 184, 166, 0.25);
+    }
+
+    .feature-mock-wrap {
+      position: relative;
+      padding: 14px;
+      background: var(--surface-2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .feature-mock-inner {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+      line-height: 1.6;
+      min-height: 120px;
+    }
+
+    .feature-mock-inner .hl { color: var(--teal); font-weight: 600; }
+    .feature-mock-inner .muted { opacity: 0.8; }
+
+    @media (max-width: 900px) {
+      .feature-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 36px 0;
+      }
+      .feature-row--reverse .feature-content,
+      .feature-row--reverse .feature-mock-wrap { order: unset; }
+      .feature-mock-wrap { max-width: 400px; margin: 0 auto; }
+    }
+
+    /* ─── How It Works (video + timeline) ────────────────── */
+    .video-wrap {
+      margin-bottom: 56px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      opacity: 0;
+      transform: translateY(20px);
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    .video-wrap.visible { opacity: 1; transform: translateY(0); }
+
+    .video-wrap .ratio {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      padding: 14px 20px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .how-timeline {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .how-timeline::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--teal) 0%, var(--border) 100%);
+      border-radius: 2px;
+      opacity: 0.6;
+    }
+
+    .how-step {
+      position: relative;
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      padding-left: 0;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .how-step.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .how-step:hover .how-step-card {
+      border-color: var(--teal);
+      box-shadow: 0 0 24px var(--teal-glow);
+    }
+
+    .how-step-dot {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 100%);
+      color: #0f172a;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+
+    .how-step-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      transition: var(--transition);
+    }
+
+    .how-step-card h4 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .how-step-card h4 .step-emoji { font-size: 1.2rem; }
+
+    .how-step-card .how-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .how-step-card .how-note {
+      font-size: 0.875rem;
+      color: var(--teal);
+      background: rgba(20, 184, 166, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      border-left: 3px solid var(--teal);
+    }
+
+    .how-cta-wrap {
+      text-align: center;
+      margin-top: 40px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .how-cta-wrap.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .how-timeline::before { left: 19px; }
+      .how-step { gap: 16px; padding: 20px 0; }
+      .how-step-dot { width: 40px; height: 40px; font-size: 0.95rem; box-shadow: 0 0 0 3px var(--bg); }
+      .how-step-card { padding: 18px 20px; }
+      .how-step-card h4 { font-size: 1.1rem; }
+    }
+
+    /* ─── Vision & Future ───────────────────────────────── */
+    .vision-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .vision-list { grid-template-columns: 1fr; }
+    }
+
+    .vision-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: var(--transition);
+    }
+
+    .vision-list li.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .vision-list li:hover {
+      border-color: var(--teal);
+      box-shadow: 0 0 12px var(--teal-glow);
+    }
+
+    .vision-list li::before {
+      content: '◆';
+      color: var(--teal);
+      font-size: 0.75rem;
+    }
+
+    /* ─── Contact ───────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .contact-info p, .contact-info a {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      transition: color var(--transition);
+    }
+
+    .contact-info a:hover {
+      color: var(--teal);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-glow);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 0 0 16px var(--teal-glow);
+    }
+
+    /* ─── Footer ───────────────────────────────────────── */
+    footer {
+      padding: 28px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-share {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-share a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .footer-share a:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 0 0 12px var(--teal-glow);
+    }
+
+    /* ─── Scroll-triggered animations ────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background glow animation -->
+  <div class="bg-glows" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#hero" class="header-logo">Talent Tuition Classes</a>
+      <nav class="header-nav">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact" class="btn btn-secondary">Get Started</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <h1 class="hero-logo"><span>Talent Tuition Classes</span></h1>
+    <p class="hero-tagline">The Smart Way to Learn – From Class 1 to UPSC</p>
+    <p class="hero-subtitle">Personalized, content-first learning app for Indian students and aspirants.</p>
+    <div class="hero-cta">
+      <a href="#features" class="btn btn-primary smooth-scroll">Explore Features</a>
+      <a href="#contact" class="btn btn-secondary smooth-scroll">Get Started</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-value">1 Lakh+</div><div class="stat-label">Lessons</div></div>
+      <div class="stat"><div class="stat-value">50K+</div><div class="stat-label">Learners</div></div>
+      <div class="stat"><div class="stat-value">4.9★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </section>
+
+  <!-- Why Talent Tuition Classes -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title reveal">Why Talent Tuition Classes?</h2>
+      <p class="section-subtitle reveal">Built for students, parents, and institutions. One app that grows with every learner.</p>
+      <div class="cards-grid">
+        <div class="card" data-reveal>
+          <div class="card-icon">📚</div>
+          <h3>Content-First Freedom</h3>
+          <p>Learning isn’t locked to one path. Access PDFs, videos, quizzes, and more in one place—with or without a fixed curriculum.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">📤</div>
+          <h3>Admin Bulk Upload</h3>
+          <p>Teachers and admins upload content at scale via Excel. Manage subjects, chapters, and quizzes without touching code.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🔄</div>
+          <h3>Dynamic Onboarding</h3>
+          <p>Board, medium, standard, and exam type come from your config. Add School, UPSC, GPSC, or custom flows from the admin panel.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🎬</div>
+          <h3>Six Content Types</h3>
+          <p>PDF, video, audio, image, mindmap, and quiz—all in one viewer. Resume where you left off and track progress automatically.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">📊</div>
+          <h3>Mastery Tracking</h3>
+          <p>Chapter-level mastery %, weak areas, and streak. Students see what to improve; parents see clear reports.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🏠</div>
+          <h3>Smart Home</h3>
+          <p>Today’s Focus, Continue Learning, Weak Area Booster, My Subjects, motivation, and announcements—all on one dashboard.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">👨‍👩‍👧</div>
+          <h3>Parent Power</h3>
+          <p>Time spent, quiz scores, weak areas, and shareable PDF reports. Keep families in the loop without extra apps.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🎯</div>
+          <h3>UPSC & GPSC Ready</h3>
+          <p>Exam-type filtering, goal-based content, and future-ready structure so aspirants get the right content from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title reveal">Key Features</h2>
+      <p class="section-subtitle reveal">Everything you need to learn, teach, and track—in one app. Built for students, parents, and admins.</p>
+
+      <div class="feature-list">
+        <div class="feature-row" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">👋</div>
+            <h3>Smart Onboarding</h3>
+            <p class="feature-desc">One flow for everyone: students pick board, medium, standard (or exam type for UPSC/GPSC); parents add their child’s details. Role selection, optional Google sign-in, and validation so no one skips required fields.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Student / Parent</span>
+              <span class="feature-tag">Board & Standard</span>
+              <span class="feature-tag">Exam Type</span>
+              <span class="feature-tag">Google Sign-in</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              <span class="hl">Role</span> Student ▼  <span class="hl">Exam Type</span> School ▼<br>
+              <span class="hl">Board</span> CBSE ▼  <span class="hl">Standard</span> Class 9 ▼<br>
+              <span class="muted">[ Continue ] — All fields validated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row feature-row--reverse" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">🏠</div>
+            <h3>Home Dashboard</h3>
+            <p class="feature-desc">A single screen that drives daily learning: Today’s Focus, Continue Learning (resume where you left off), Weak Area Booster, My Subjects, daily motivation quote, and announcements. Sections are configurable from the admin panel.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Today's Focus</span>
+              <span class="feature-tag">Continue Learning</span>
+              <span class="feature-tag">Weak Areas</span>
+              <span class="feature-tag">Streak & Motivation</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              <span class="hl">Today's Focus</span> — Finish Ch 5 · 8 min<br>
+              <span class="hl">Continue</span> Photosynthesis (67%)<br>
+              <span class="hl">Weak</span> Algebra · [ Practice ]<br>
+              <span class="muted">My Subjects · Announcements · One tap to open</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">📖</div>
+            <h3>My Class – Structured Learning</h3>
+            <p class="feature-desc">Browse by subject, then chapter. Each chapter offers six content types: PDF, video, audio, image, mindmap, and quiz. Progress and last position are saved automatically so students can resume anytime.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">PDF</span>
+              <span class="feature-tag">Video</span>
+              <span class="feature-tag">Audio</span>
+              <span class="feature-tag">Mindmap</span>
+              <span class="feature-tag">Quiz</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              <span class="hl">Science</span> → <span class="hl">Ch 5: Photosynthesis</span><br>
+              [ PDF ] [ Video ] [ Audio ] [ Image ] [ Mindmap ] [ Quiz ]<br>
+              <span class="muted">Progress 67% · Resume from page 4 · Saved per content</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row feature-row--reverse" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">📚</div>
+            <h3>Library – Discover More</h3>
+            <p class="feature-desc">Dynamic tabs: For You (goal-based), All, Popular, Recent, plus admin-defined categories like Career and Motivation. Search and filter by type, difficulty, and tags. Content is filtered by your board/standard or exam type.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">For You</span>
+              <span class="feature-tag">Popular & Recent</span>
+              <span class="feature-tag">Search & Filters</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              For You | All | Popular | Recent | Career | Motivation<br>
+              <span class="hl">Search</span> _____________  [ Filters ]<br>
+              <span class="muted">By your class or exam type · Open & resume anywhere</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">✅</div>
+            <h3>Quizzes That Build Mastery</h3>
+            <p class="feature-desc">Chapter quizzes and daily quizzes with MCQs. Admins add questions via Excel or manually. Optional timer, instant results with explanations, and mastery % so students know what to revise. Retry to improve scores.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Excel Upload</span>
+              <span class="feature-tag">Timer</span>
+              <span class="feature-tag">Mastery %</span>
+              <span class="feature-tag">Explanations</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              <span class="hl">Chapter Quiz</span> · 10 questions · 10 min<br>
+              Score: 8/10 · <span class="hl">Mastery 80%</span> · [ Review ] [ Retry ]<br>
+              <span class="muted">Weak areas highlighted for practice</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row feature-row--reverse" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">▶️</div>
+            <h3>Content Viewer – One Place for All</h3>
+            <p class="feature-desc">Unified experience for PDFs, videos, audio, images, mindmaps, and quizzes. Zoom and night mode for reading; speed control and background play for audio/video. Progress (last page, last second, %) syncs so you never lose your place.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Resume</span>
+              <span class="feature-tag">Progress %</span>
+              <span class="feature-tag">Night mode</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              [ PDF zoom ] [ Video 1.5x ] [ Audio background ]<br>
+              Progress saved · Last page 4 · 67%<br>
+              <span class="muted">Offline when downloaded</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">👨‍👩‍👧</div>
+            <h3>Parent Dashboard</h3>
+            <p class="feature-desc">Switch to Parent mode to see time spent (today and this week), quiz scores, weak areas with suggestions, and a shareable PDF report. No separate app—everything in Talent Tuition Classes.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Time spent</span>
+              <span class="feature-tag">Quiz scores</span>
+              <span class="feature-tag">Weak areas</span>
+              <span class="feature-tag">PDF report</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              Today: 45 min · This week: 4h 20m<br>
+              <span class="hl">Weak</span> Algebra → [ Practice tips ]<br>
+              [ Download PDF report ] · Share with school or tutor
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row feature-row--reverse" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">📊</div>
+            <h3>Profile & Progress</h3>
+            <p class="feature-desc">Mastery ring, streak badge, theme toggle (dark/light), and options to change class or board. Logout and account settings in one place. Progress follows the user across devices when signed in.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Mastery %</span>
+              <span class="feature-tag">Streak</span>
+              <span class="feature-tag">Theme</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              Mastery 78% · Streak 7 🔥<br>
+              Dark mode ▼ · Change class · Logout<br>
+              <span class="muted">Sync when signed in</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row" data-reveal>
+          <div class="feature-content">
+            <div class="feature-icon">⚙️</div>
+            <h3>Admin Panel</h3>
+            <p class="feature-desc">Full control for schools and content teams: bulk Excel upload for subjects, chapters, and contents; manage boards, standards, goals, exam types; configure the onboarding form; CRUD for content, quizzes, and users. No code required.</p>
+            <div class="feature-tags">
+              <span class="feature-tag">Bulk Upload</span>
+              <span class="feature-tag">Masters</span>
+              <span class="feature-tag">Onboarding Form</span>
+            </div>
+          </div>
+          <div class="feature-mock-wrap">
+            <div class="feature-mock-inner">
+              Content · Subjects · Chapters · Quizzes · Users<br>
+              Bulk Upload · Onboarding Form · Exam Types · Boards<br>
+              <span class="muted">One dashboard · No code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (with demo video + timeline) -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title reveal">How It Works</h2>
+      <p class="section-subtitle reveal">From sign-up to daily learning in minutes. Watch the demo, then follow the flow below.</p>
+
+      <div class="video-wrap reveal" data-reveal>
+        <div class="ratio">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" title="Talent Tuition Classes app demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="video-caption">Demo: Talent Tuition Classes app walkthrough (replace with your video ID)</p>
+      </div>
+
+      <div class="how-timeline">
+        <div class="how-step" data-reveal>
+          <div class="how-step-dot">1</div>
+          <div class="how-step-card">
+            <h4><span class="step-emoji">👋</span> Sign up & set your profile</h4>
+            <p class="how-desc">Open the app, swipe through the welcome slides, then choose Student or Parent. Enter your name, select your board and class (or exam type for UPSC/GPSC), pick a goal, and tap Continue. In under a minute you’re on your personalised Home.</p>
+            <p class="how-note">In the app: Welcome → Role → Board/Standard or Exam Type → Goal → Home</p>
+          </div>
+        </div>
+        <div class="how-step" data-reveal>
+          <div class="how-step-dot">2</div>
+          <div class="how-step-card">
+            <h4><span class="step-emoji">🏠</span> Use your Home dashboard</h4>
+            <p class="how-desc">Your Home shows Today’s Focus, Continue Learning (resume where you left off), Weak Area Booster, My Subjects, a daily motivation quote, and announcements. Tap any card to jump straight into that content or subject. This is your daily command centre.</p>
+            <p class="how-note">In the app: Home → tap a card → open content or subject</p>
+          </div>
+        </div>
+        <div class="how-step" data-reveal>
+          <div class="how-step-dot">3</div>
+          <div class="how-step-card">
+            <h4><span class="step-emoji">📖</span> Learn in My Class</h4>
+            <p class="how-desc">Go to My Class, pick a subject (e.g. Science), then a chapter (e.g. Photosynthesis). You’ll see six types: PDF, video, audio, image, mindmap, and quiz. Open any one—your progress and last position are saved so you can resume later on any device.</p>
+            <p class="how-note">In the app: My Class → Subject → Chapter → choose PDF / Video / Quiz / etc.</p>
+          </div>
+        </div>
+        <div class="how-step" data-reveal>
+          <div class="how-step-dot">4</div>
+          <div class="how-step-card">
+            <h4><span class="step-emoji">📚</span> Explore the Library</h4>
+            <p class="how-desc">Switch to the Library tab. Browse For You, All, Popular, Recent, or category tabs. Use search and filters to find exactly what you need. Every item opens in the same viewer—PDF, video, or quiz—and your progress is saved so you can continue next time.</p>
+            <p class="how-note">In the app: Library → tabs / search / filters → open content → resume later</p>
+          </div>
+        </div>
+        <div class="how-step" data-reveal>
+          <div class="how-step-dot">5</div>
+          <div class="how-step-card">
+            <h4><span class="step-emoji">✅</span> Take quizzes & see mastery</h4>
+            <p class="how-desc">From a chapter or the Home, start a quiz. Answer MCQs (with optional timer), get instant results and explanations, and see your mastery %. Review wrong answers and retry to improve. Your weak areas show up on Home so you know what to practise next.</p>
+            <p class="how-note">In the app: Quiz → answer → see score & mastery → Review / Retry</p>
+          </div>
+        </div>
+        <div class="how-step" data-reveal>
+          <div class="how-step-dot">6</div>
+          <div class="how-step-card">
+            <h4><span class="step-emoji">👨‍👩‍👧</span> Parents: check the dashboard</h4>
+            <p class="how-desc">If you’re a parent, switch to Parent mode in the app. View time spent today and this week, recent quiz scores, weak areas with suggestions, and download a PDF report to share with the school or tutor. All without a separate parent app.</p>
+            <p class="how-note">In the app: Switch to Parent → see time, scores, weak areas → Download PDF</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-cta-wrap" data-reveal>
+        <p class="section-subtitle" style="margin-bottom: 20px;">Ready to bring Talent Tuition Classes to your school or institution?</p>
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Future -->
+  <section id="vision">
+    <div class="container">
+      <h2 class="section-title reveal">Vision & Future</h2>
+      <p class="section-subtitle reveal">What we’re building next.</p>
+      <ul class="vision-list">
+        <li data-reveal>Offline downloads for PDFs, videos, and audio</li>
+        <li data-reveal>Global search across all content</li>
+        <li data-reveal>AI tutor (Ask Doubt) for instant help</li>
+        <li data-reveal>Parent notifications and weekly digests</li>
+        <li data-reveal>School and college customization (branding, syllabus)</li>
+        <li data-reveal>Full UPSC / GPSC support (stages, papers, mocks)</li>
+        <li data-reveal>Mock test series and leaderboards</li>
+        <li data-reveal>Premium subscription and ad-free experience</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Get in Touch</h2>
+      <p class="section-subtitle reveal">For schools, institutions, or partnerships—we’d love to hear from you.</p>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Contact</h3>
+          <p>📧 hello@Talent Tuition Classes.in</p>
+          <p>📞 +91 XXXXX XXXXX</p>
+          <p>📍 Ahmedabad, Gujarat</p>
+          <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">𝕏</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" action="#" method="post">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <textarea name="message" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-share">
+        <a href="#" id="shareTwitter" aria-label="Share on Twitter">𝕏</a>
+        <a href="#" id="shareLinkedIn" aria-label="Share on LinkedIn">in</a>
+        <a href="#" id="shareWhatsApp" aria-label="Share on WhatsApp">WA</a>
+      </div>
+      <p>© 2026 Talent Tuition Classes. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_THEME = 'Talent Tuition Classes-theme';
+
+      // ─── Dark / Light mode (localStorage) ─────────────────
+      function getStoredTheme() {
+        try {
+          return localStorage.getItem(STORAGE_THEME) || 'dark';
+        } catch (e) {
+          return 'dark';
+        }
+      }
+
+      function setTheme(mode) {
+        document.body.classList.toggle('light-mode', mode === 'light');
+        try {
+          localStorage.setItem(STORAGE_THEME, mode);
+        } catch (e) {}
+      }
+
+      var themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        var current = getStoredTheme();
+        setTheme(current);
+        themeToggle.addEventListener('click', function () {
+          current = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+          setTheme(current);
+        });
+      }
+
+      // ─── Smooth scroll for anchor links ──────────────────
+      function smoothScrollTo(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href === '#') return;
+        var id = href.slice(1);
+        a.addEventListener('click', function (e) {
+          if (document.getElementById(id)) {
+            e.preventDefault();
+            smoothScrollTo(id);
+          }
+        });
+      });
+
+      // ─── Scroll-triggered reveal ─────────────────────────
+      var revealEls = document.querySelectorAll('[data-reveal], .reveal');
+      var observerOptions = { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.05 };
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var delay = 0;
+            var parent = entry.target.closest('.cards-grid, .vision-list');
+            if (parent && (entry.target.classList.contains('card') || entry.target.tagName === 'LI')) {
+              var siblings = parent.querySelectorAll('.card, li');
+              var index = Array.prototype.indexOf.call(siblings, entry.target);
+              delay = index * 60;
+            }
+            setTimeout(function () {
+              entry.target.classList.add('visible');
+            }, delay);
+          }
+        });
+      }, observerOptions);
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // ─── Contact form: "Message sent!" ────────────────────
+      var form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          alert('Message sent!');
+          form.reset();
+        });
+      }
+
+      // ─── Footer share buttons ───────────────────────────
+      var url = encodeURIComponent(window.location.href);
+      var text = encodeURIComponent('Talent Tuition Classes – The Smart Way to Learn. From Class 1 to UPSC.');
+
+      var shareTwitter = document.getElementById('shareTwitter');
+      if (shareTwitter) {
+        shareTwitter.href = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + text;
+        shareTwitter.target = '_blank';
+        shareTwitter.rel = 'noopener';
+      }
+
+      var shareLinkedIn = document.getElementById('shareLinkedIn');
+      if (shareLinkedIn) {
+        shareLinkedIn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+        shareLinkedIn.target = '_blank';
+        shareLinkedIn.rel = 'noopener';
+      }
+
+      var shareWhatsApp = document.getElementById('shareWhatsApp');
+      if (shareWhatsApp) {
+        shareWhatsApp.href = 'https://wa.me/?text=' + text + '%20' + url;
+        shareWhatsApp.target = '_blank';
+        shareWhatsApp.rel = 'noopener';
+      }
+    })();
+  </script>
+</body>
+</html>
